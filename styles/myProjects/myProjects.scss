@@ -17,23 +17,49 @@ $transition: 0.3s ease;
 body.dark input,
 body.dark select,
 body.dark .category,
-body.dark .project-card {
+body.dark .project-card,
+body.dark .block2 {
   background: #1d1d21;
   color: #a0a3b1;
 }
 body.dark .project-card {
   border: #1d1d21;
 }
+body.dark .block2 #contact-form input,
+body.dark .block2 #contact-form select,
+body.dark .block2 #contact-form textarea {
+  background: #37373d;
+  color: rgb(244, 238, 238);
+}
+
+body.dark .block2 #contact-form select option {
+  color: white;
+  &:hover {
+    color: rgb(204, 196, 196);
+  }
+}
+.input-error {
+  border: 1px solid #e53935 !important;
+}
+
+.error {
+  color: #e53935;
+  font-size: 12px;
+}
+
 .projects {
   min-height: 100vh;
+  width: 100%;
   padding: 100px 0 80px;
   background: $bg-primary;
   color: $text-primary;
 
-  .container {
-    max-width: 1200px;
+  .project-container {
+    display: flex;
+    width: 90%;
     margin: 0 auto;
     padding: 0 20px;
+    gap: 30px;
   }
 }
 
@@ -145,6 +171,28 @@ body.dark .project-card {
 
       .project-image img {
         transform: scale(1.06);
+      }
+    }
+    .project-order {
+      display: block;
+      margin: 40px auto 0;
+      padding: 14px 28px;
+      color: #fff;
+      background: $accent;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: $transition;
+
+      &:hover {
+        background: $accent-hover;
+        transform: translateY(-2px);
+      }
+
+      &.hidden {
+        display: none;
       }
     }
   }
@@ -263,7 +311,7 @@ body.dark .project-card {
   display: block;
   margin: 40px auto 0;
   padding: 14px 28px;
-  color: #ffffff;
+  color: #fff;
   background: $accent;
   border: none;
   border-radius: 10px;
@@ -282,7 +330,112 @@ body.dark .project-card {
   }
 }
 
-@media (max-width: 992px) {
+.block2 {
+  max-width: 500px;
+  max-height: 700px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px;
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(30, 50, 80, 0.06);
+
+  #contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      color: #263449;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      outline: none;
+      transition: 0.25s ease;
+
+      &::placeholder {
+        color: #94a3b8;
+      }
+
+      &:hover {
+        border-color: #cbd5e1;
+      }
+
+      &:focus {
+        background: #ffffff;
+        border-color: #5288f5;
+        box-shadow: 0 0 0 4px rgba(82, 136, 245, 0.1);
+      }
+    }
+
+    select {
+      cursor: pointer;
+      color: #64748b;
+
+      option {
+        color: #263449;
+      }
+    }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .counter {
+      margin-top: -14px;
+      text-align: right;
+      font-size: 13px;
+      color: #94a3b8;
+
+      span {
+        color: #5288f5;
+        font-weight: 600;
+      }
+    }
+    .order-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #5288f5;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+
+      &:hover {
+        background: #3972e8;
+        box-shadow: 0 6px 18px rgba(82, 136, 245, 0.25);
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1320px) {
+  .projects-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1064px) {
+  .project-container {
+    display: flex;
+    flex-direction: column;
+  }
   .projects-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -336,5 +489,22 @@ body.dark .project-card {
 
   .project-content {
     padding: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .block2 {
+    padding: 22px;
+    border-radius: 16px;
+
+    #contact-form {
+      gap: 16px;
+
+      input,
+      select,
+      textarea {
+        padding: 14px;
+      }
+    }
   }
 }

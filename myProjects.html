@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,48 +40,151 @@
       </div>
     </header>
     <section class="projects">
-      <div class="container">
-        <div class="projects-controls">
-          <input type="text" id="search" placeholder="Поиск проектов..." />
-          <div class="categories">
-            <button type="button" class="category active" data-category="all">
-              Все
-            </button>
-            <button type="button" class="category">Landing</button>
-            <button type="button" class="category">Shop</button>
-            <button type="button" class="category">App</button>
-          </div>
-          <select name="" id="tech">
-            <option value="all">Все технологии</option>
-            <option value="HTML">HTML</option>
-            <option value="CSS">CSS</option>
-            <option value="JS">JavaScript</option>
-            <option value="React">React</option>
-          </select>
-          <!-- <select name="" id="stat-projects">
+      <div class="project-container">
+        <div class="block1">
+          <div class="projects-controls">
+            <div class="search-block">
+              <label for="project-search"></label>
+              <input
+                type="search"
+                id="project-search"
+                placeholder="Поиск проектов..."
+              />
+              <button id="reset-search" type="button">Search</button>
+            </div>
+            <div class="categories">
+              <button type="button" class="category active" data-category="all">
+                Все
+              </button>
+              <button type="button" class="category">Landing</button>
+              <button type="button" class="category">Shop</button>
+              <button type="button" class="category">App</button>
+            </div>
+            <select name="" id="tech">
+              <option value="all">Все технологии</option>
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JS">JavaScript</option>
+              <option value="React">React</option>
+            </select>
+            <select name="" id="sort" class="select">
+              <option value="default">Сортирока по умолчанию</option>
+              <option value="name-asc">По названию A-Z</option>
+              <option value="name-desc">По названию Z-A</option>
+              <option value="rating-desc">По рейтингу</option>
+              <option value="year-asc">По году A-Z</option>
+              <option value="year-desc">По году Z-A</option>
+            </select>
+            <!-- <select name="" id="stat-projects">
             <option value="new">Сначала новые</option>
           </select> -->
-          <div class="results-count">
-            Найдено: <span id="count">0</span>проектов
+            <div class="results-count">
+              Найдено: <span id="count">0</span>проектов
+            </div>
           </div>
-          <select name="" id="sort" class="select">
-            <option value="default">Сортирока по умолчанию</option>
-            <option value="name-asc">По названию A-Z</option>
-            <option value="name-desc">По названию Z-A</option>
-            <option value="rating-desc">По рейтингу</option>
-            <option value="year-asc">По году A-Z</option>
-            <option value="year-desc">По году Z-A</option>
-          </select>
-        </div>
-        <div id="projects-list" class="projects-list"></div>
+          <div id="projects-list" class="projects-list"></div>
 
-        <div class="empty-state hidden" id="empty-state">
-          <img src="./assets/aboutMe.jpg" alt="" />
-          <p>Проекты не найдены</p>
+          <div class="empty-state hidden" id="empty-state">
+            <img src="./assets/aboutMe.jpg" alt="" />
+            <p>Проекты не найдены</p>
+          </div>
+          <button
+            data-service="landing"
+            type="button"
+            id="show-more"
+            class="btn-primary hidden"
+          >
+            Показать еще
+          </button>
         </div>
-        <button type="button" id="show-more" class="btn-primary hidden">
-          Показать еще
-        </button>
+
+        <div class="block2">
+          <form novalidate action="" id="contact-form">
+            <div class="form-group">
+              <label for="name">Ваше имя</label>
+              <input
+                name="name"
+                class="form-input"
+                type="text"
+                id="name"
+                placeholder="Ваше имя"
+                required
+              />
+              <small class="error" id="name-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="phone"
+                >Телефон
+                <input
+                  class="form-input"
+                  type="tel"
+                  name="phone"
+                  id="phone"
+                  placeholder="+996 (700) 123-456"
+                  required
+                />
+              </label>
+              <small class="error" id="phone-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="email"
+                >Email
+                <input
+                  class="form-input"
+                  type="email"
+                  name="email"
+                  id="email"
+                  placeholder="qwerty@gmail.com"
+                  required
+                />
+              </label>
+              <small class="error" id="email-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="service"
+                >Выберите услугу
+                <select name="service" id="service" required>
+                  <option value="">Выберите услугу</option>
+                  <option value="Landing">Разработка лендинга</option>
+                  <option value="shop">Интернет магазин</option>
+                  <option value="admin">Админ-панель</option>
+                </select>
+              </label>
+              <small class="error" id="service-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="message"
+                >Ваше сообщение
+
+                <textarea
+                  name="message"
+                  id="message"
+                  maxlength="500"
+                  placeholder="Ваше сообщение..."
+                  required
+                ></textarea>
+              </label>
+              <small class="error" id="message-error"></small>
+            </div>
+
+            <div class="counter"><span id="text-count">0</span> / 500</div>
+            <div class="form-group">
+              <label for="agreement">
+                <input
+                  id="agreement"
+                  name="agreement"
+                  value="true"
+                  required
+                  type="checkbox"
+                />
+                Согласен на обработку данных
+              </label>
+              <small class="error" id="agreement-error"></small>
+              <p id="success"></p>
+            </div>
+            <button class="order-btn" type="submit">Заказать</button>
+          </form>
+        </div>
       </div>
     </section>
     <script src="./function/myProjects.js"></script>

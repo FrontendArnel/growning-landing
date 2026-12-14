@@ -1,7 +1,8 @@
 body.dark input,
 body.dark select,
 body.dark .category,
-body.dark .project-card {
+body.dark .project-card,
+body.dark .block2 {
   background: #1d1d21;
   color: #a0a3b1;
 }
@@ -10,16 +11,42 @@ body.dark .project-card {
   border: #1d1d21;
 }
 
+body.dark .block2 #contact-form input,
+body.dark .block2 #contact-form select,
+body.dark .block2 #contact-form textarea {
+  background: #37373d;
+  color: rgb(244, 238, 238);
+}
+
+body.dark .block2 #contact-form select option {
+  color: white;
+}
+body.dark .block2 #contact-form select option:hover {
+  color: rgb(204, 196, 196);
+}
+
+.input-error {
+  border: 1px solid #e53935 !important;
+}
+
+.error {
+  color: #e53935;
+  font-size: 12px;
+}
+
 .projects {
   min-height: 100vh;
+  width: 100%;
   padding: 100px 0 80px;
   background: #f8f9fc;
   color: #20212a;
 }
-.projects .container {
-  max-width: 1200px;
+.projects .project-container {
+  display: flex;
+  width: 90%;
   margin: 0 auto;
   padding: 0 20px;
+  gap: 30px;
 }
 
 .projects-controls {
@@ -119,6 +146,26 @@ body.dark .project-card {
 }
 .projects-list .project-card:hover .project-image img {
   transform: scale(1.06);
+}
+.projects-list .project-card .project-order {
+  display: block;
+  margin: 40px auto 0;
+  padding: 14px 28px;
+  color: #fff;
+  background: #8b5cf6;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.projects-list .project-card .project-order:hover {
+  background: #7c3aed;
+  transform: translateY(-2px);
+}
+.projects-list .project-card .project-order.hidden {
+  display: none;
 }
 .projects-list .project-card__image {
   width: 100%;
@@ -223,7 +270,7 @@ body.dark .project-card {
   display: block;
   margin: 40px auto 0;
   padding: 14px 28px;
-  color: #ffffff;
+  color: #fff;
   background: #8b5cf6;
   border: none;
   border-radius: 10px;
@@ -240,7 +287,106 @@ body.dark .project-card {
   display: none;
 }
 
-@media (max-width: 992px) {
+.block2 {
+  max-width: 500px;
+  max-height: 700px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px;
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(30, 50, 80, 0.06);
+}
+.block2 #contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.block2 #contact-form input,
+.block2 #contact-form select,
+.block2 #contact-form textarea {
+  width: 100%;
+  padding: 16px 18px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #263449;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  outline: none;
+  transition: 0.25s ease;
+}
+.block2 #contact-form input::placeholder,
+.block2 #contact-form select::placeholder,
+.block2 #contact-form textarea::placeholder {
+  color: #94a3b8;
+}
+.block2 #contact-form input:hover,
+.block2 #contact-form select:hover,
+.block2 #contact-form textarea:hover {
+  border-color: #cbd5e1;
+}
+.block2 #contact-form input:focus,
+.block2 #contact-form select:focus,
+.block2 #contact-form textarea:focus {
+  background: #ffffff;
+  border-color: #5288f5;
+  box-shadow: 0 0 0 4px rgba(82, 136, 245, 0.1);
+}
+.block2 #contact-form select {
+  cursor: pointer;
+  color: #64748b;
+}
+.block2 #contact-form select option {
+  color: #263449;
+}
+.block2 #contact-form textarea {
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.block2 #contact-form .counter {
+  margin-top: -14px;
+  text-align: right;
+  font-size: 13px;
+  color: #94a3b8;
+}
+.block2 #contact-form .counter span {
+  color: #5288f5;
+  font-weight: 600;
+}
+.block2 #contact-form .order-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #5288f5;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+.block2 #contact-form .order-btn:hover {
+  background: #3972e8;
+  box-shadow: 0 6px 18px rgba(82, 136, 245, 0.25);
+  transform: translateY(-2px);
+}
+.block2 #contact-form .order-btn:active {
+  transform: translateY(0);
+}
+
+@media screen and (max-width: 1320px) {
+  .projects-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1064px) {
+  .project-container {
+    display: flex;
+    flex-direction: column;
+  }
   .projects-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -283,5 +429,19 @@ body.dark .project-card {
   }
   .project-content {
     padding: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .block2 {
+    padding: 22px;
+    border-radius: 16px;
+  }
+  .block2 #contact-form {
+    gap: 16px;
+  }
+  .block2 #contact-form input,
+  .block2 #contact-form select,
+  .block2 #contact-form textarea {
+    padding: 14px;
   }
 }/*# sourceMappingURL=myProjects.css.map */
