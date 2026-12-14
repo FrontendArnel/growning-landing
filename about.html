@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/about.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Growing Landing</title>
+  </head>
+  <body>
+    <header class="header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html"
+          ><span class="brand-mark">G</span> grow<span class="brand-dot">.</span
+          >dev</a
+        >
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" />
+        <label
+          class="burger"
+          for="nav-toggle"
+          aria-label="Открыть или закрыть меню"
+          ><span></span><span></span><span></span
+        ></label>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="./about.html">Обо мне</a><a href="#services">Услуги</a
+          ><a href="./myProjects.html">Проекты</a
+          ><a href="#contact">Контакты</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          id="theme-toggle"
+          disabled
+          title="Реализуем на лекции №9"
+          aria-label="Переключить тему"
+        >
+          ☾
+        </button>
+        <a class="header-cta" href="#contact">Обсудить проект <span>↗</span></a>
+      </div>
+    </header>
+    <main>
+      <div class="container_about">
+        <div class="about_info">
+          <h2>Обо мне</h2>
+          <h3 class="AboutTitle" id="AboutTitle">Ваше имя:</h3>
+          <p class="AboutProff" id="AboutProff">Ваша профессия:</p>
+          <div class="about_lower">
+            <div class="about_icons">
+              <img src="./assets/geo.png" alt="" />
+              <p id="AboutCity"></p>
+            </div>
+            <div class="about_icons">
+              <img src="./assets/calendar.png" alt="" />
+              <p id="AboutAge"></p>
+            </div>
+            <div class="about_icons">
+              <img src="./assets/student.png" alt="" />
+              <p id="AboutStudentT"></p>
+            </div>
+          </div>
+          <div class="about_me">
+            <p class="about_me_text" id="AboutInfo"></p>
+          </div>
+        </div>
+        <div class="about_img">
+          <img src="./assets/aboutMe.jpg" alt="Информация о человеке" />
+        </div>
+      </div>
+      <div class="container_card">
+        <h2>Моя Статистика</h2>
+        <div class="card_wrapper">
+          <div class="movie_cards">
+            <h3 class="StatTotalTitle" id="StatTotalTitle"></h3>
+            <p class="StatTotalCount" id="StatTotalCount"></p>
+            <p class="StatTotalNote" id="StatTotalNote"></p>
+          </div>
+
+          <div class="movie_cards">
+            <h3 class="StatDoneTitle" id="StatDoneTitle"></h3>
+            <p class="StatDoneCount" id="StatDoneCount"></p>
+            <p class="StatDoneNote" id="StatDoneNote"></p>
+          </div>
+
+          <div class="movie_cards">
+            <h3 class="StatAvgTitle" id="StatAvgTitle"></h3>
+            <p class="StatAvgCount" id="StatAvgCount"></p>
+            <p class="StatAvgNote" id="StatAvgNote"></p>
+          </div>
+
+          <div class="movie_cards">
+            <h3 class="StatMonthsTitle" id="StatMonthsTitle"></h3>
+            <p class="StatMonthsCount" id="StatMonthsCount"></p>
+            <p class="StatMonthsNote" id="StatMonthsNote"></p>
+          </div>
+        </div>
+      </div>
+      <div class="container_personal">
+        <div class="personal_about">
+          <div class="personal_info">
+            <h3>Ваше имя:</h3>
+            <h3 id="PersonName"></h3>
+          </div>
+          <div class="personal_info">
+            <p>Ваша профессия:</p>
+            <p id="PersonProff"></p>
+          </div>
+          <div class="personal_info">
+            <p>Ваш город:</p>
+            <p id="PersonCity"></p>
+          </div>
+          <div class="personal_info">
+            <p>Ваш возраст:</p>
+            <p id="PersonAge"></p>
+          </div>
+          <div class="personal_info">
+            <p>Статус:</p>
+            <p id="PersonStatus"></p>
+          </div>
+          <div class="personal_info">
+            <p>Описание:</p>
+            <p id="PersonInfo"></p>
+          </div>
+        </div>
+      </div>
+      <div class="back_btn">
+        <a href="./index.html">На главную</a>
+      </div>
+      <div class="personInfoContainer">
+        <div class="personWrapper">
+          <img src="./assets/aboutMe.jpg" alt="" />
+          <h2 id="PersonTitle"></h2>
+          <h2 id="PersonStatus2"></h2>
+          <p>Создаю современные вею-проекты и учусь новому каждый день</p>
+        </div>
+        <div class="personAboutMe">
+          <div class="personAboutMeInside">
+            <p>Главная / Обо мне</p>
+            <h2>Обо мне</h2>
+            <p id="PersonDesc"></p>
+          </div>
+
+          <div class="rowPeople">
+            <div class="PersonMenu">
+              <div class="DevStatus">
+                <img src="./assets/student.png" alt="" />
+                <h2>Статус разработчика</h2>
+              </div>
+              <div class="personRow">
+                <div class="MenuInfoInside">
+                  <div class="DevInfo">
+                    <h2>Количество проектов:</h2>
+                    <h4 id="PersonProject"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Опыт в годах:</h2>
+                    <h4 id="PersonExperience"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Ваш возраст:</h2>
+                    <h4 id="PersonYears"></h4>
+                  </div>
+                </div>
+                <div class="PersonMenuInfo">
+                  <div class="MenuInfoInside">
+                    <div class="InfoInsideWrapper">
+                      <h3>Ваш уровень:</h3>
+                      <h3 id="PersonLevel2"></h3>
+                      <p id="PersonError"></p>
+                    </div>
+                    <div class="InfoInsideWrapper2">
+                      <h3 id="PersonJunior"></h3>
+                      <h3 id="PersonJuniorText"></h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="PersonMenu">
+              <div class="DevStatus">
+                <img src="./assets/student.png" alt="" />
+                <h2>Доступ и стоимость</h2>
+              </div>
+              <div class="personRow">
+                <div class="MenuInfoInside">
+                  <div class="DevInfo">
+                    <h2>Ваш статус:</h2>
+                    <select id="UserRoleInput">
+                      <option value="student">Студент</option>
+                      <option value="teacher">Преподаватель</option>
+                      <option value="guest">Гость</option>
+                    </select>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Вы зарегистрированы:</h2>
+                    <select id="IsRegisteredInput">
+                      <option value="true">Да</option>
+                      <option value="false">Нет</option>
+                    </select>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Ваш возраст:</h2>
+                    <input id="AgeInput" type="number" />
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Базовая стоимость (сом):</h2>
+                    <input id="BasePriceInput" type="number" />
+                  </div>
+                </div>
+                <div class="PersonMenuInfo">
+                  <div class="MenuInfoInside">
+                    <div class="InfoInsideWrapper">
+                      <h3 id="AccessStatus"></h3>
+                      <h3 id="AccessNote"></h3>
+                    </div>
+                    <div class="InfoInsideWrapper2">
+                      <h3 id="DiscountPercent"></h3>
+                      <h3 id="DiscountSum"></h3>
+                      <h3 id="FinalPrice"></h3>
+                    </div>
+                    <p id="PriceError"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rowPeople">
+            <div class="PersonMenu">
+              <div class="DevStatus">
+                <img src="./assets/student.png" alt="" />
+                <h2>Категория проекта</h2>
+              </div>
+              <div class="personRow">
+                <div class="MenuInfoInside">
+                  <div class="DevInfo">
+                    <h2>Выберите категорию:</h2>
+                    <select id="ProjectSelect">
+                      <option value="web">Веб-сайт</option>
+                      <option value="mobile">Мобильное приложение</option>
+                      <option value="game">Игра</option>
+                      <option value="design">UX/UI дизайн</option>
+                      <option value="other">Другое</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="PersonMenuInfo">
+                  <div class="MenuInfoInside">
+                    <div class="InfoInsideWrapper2">
+                      <h3 id="CategoryName"></h3>
+                      <h3 id="CategoryDesc"></h3>
+                      <h3 id="CategoryExample"></h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="PersonMenu PersonFinal">
+              <div class="DevStatus">
+                <img src="./assets/student.png" alt="" />
+                <h2>Итоговая карточка</h2>
+              </div>
+              <div class="personRow">
+                <div class="MenuInfoInside">
+                  <div class="DevInfo">
+                    <h2>Имя:</h2>
+                    <h4 id="FinName"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Возраст:</h2>
+                    <h4 id="FinAge"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Проектов:</h2>
+                    <h4 id="FinProjects"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Опыт:</h2>
+                    <h4 id="FinExperience"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Уровень:</h2>
+                    <h4 id="FinLevel"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Статус Junior:</h2>
+                    <h4 id="FinJunior"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Категория:</h2>
+                    <h4 id="FinCategory"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Описание:</h2>
+                    <h4 id="FinDesc"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Пример:</h2>
+                    <h4 id="FinExample"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Доступ:</h2>
+                    <h4 id="FinAccess"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Базовая стоимость:</h2>
+                    <h4 id="FinBase"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Скидка:</h2>
+                    <h4 id="FinDiscount"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Итоговая стоимость:</h2>
+                    <h4 id="FinFinal"></h4>
+                  </div>
+                  <div class="DevInfo">
+                    <h2>Статус проекта:</h2>
+                    <h4 id="FinProjectStatus"></h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./function/about.js"></script>
+    <script type="module" src="./function/about2.js"></script>
+  </body>
+</html>

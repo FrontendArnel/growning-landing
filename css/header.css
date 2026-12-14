@@ -1,0 +1,118 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap");
+* {
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+* header {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+  color: white;
+  background: #000;
+  position: fixed;
+}
+* header .header_logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+* header .header_logo img {
+  width: 40px;
+  height: 40px;
+}
+* header .header_logo h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+* header #burger_menu {
+  display: none;
+}
+* header .burger {
+  display: none;
+}
+* header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 1.3rem;
+}
+* header nav a {
+  display: flex;
+  text-decoration: none;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+* header nav a:hover {
+  transform: translateY(-1px);
+  color: rgb(190, 189, 189);
+}
+* header nav a:nth-last-child(4),
+* header nav a:nth-last-child(3),
+* header nav a:nth-last-child(2) {
+  border: 1px solid purple;
+  padding: 10px;
+  border-radius: 10px;
+  color: purple;
+  transition: all 0.3s ease-in-out;
+}
+* header nav a:nth-last-child(4):hover,
+* header nav a:nth-last-child(3):hover,
+* header nav a:nth-last-child(2):hover {
+  background: purple;
+  color: rgb(231, 230, 230);
+}
+* header nav a:nth-last-child(2) {
+  background: rgb(173, 3, 173);
+  display: flex;
+  justify-content: center;
+  width: 200px;
+  color: white;
+  transition: all 0.7s ease-in-out;
+}
+* header nav a:nth-last-child(2):hover {
+  color: white;
+}
+
+@media screen and (max-width: 1440px) {
+  header nav {
+    display: flex;
+  }
+  header nav a {
+    display: none;
+  }
+  header nav a:nth-last-child(3),
+  header nav a:nth-last-child(4) {
+    display: block;
+  }
+}
+@media screen and (max-width: 864px) {
+  header .burger {
+    display: block;
+  }
+  header #burger_menu:checked ~ nav {
+    display: flex;
+  }
+  header nav {
+    display: none;
+    position: absolute;
+    right: 0;
+    padding: 50px;
+    justify-content: center;
+    align-items: center;
+    top: 100%;
+    background: #000;
+    flex-direction: column;
+    gap: 10px;
+  }
+  header nav a {
+    display: block;
+  }
+} /*# sourceMappingURL=header.css.map */

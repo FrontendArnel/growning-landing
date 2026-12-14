@@ -1,0 +1,438 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap");
+main {
+  background: white;
+  padding: 50px 0;
+  font-family: "Roboto";
+
+  .container_about {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    background: #e3e8f1;
+    border-radius: 20px;
+    width: 80%;
+    margin: 0 auto;
+    font-size: 30px;
+    height: 80vh;
+    .about_info {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(45px, 55px, 60px);
+      width: 400px;
+      height: 100%;
+      padding: 6% 0;
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h2 {
+        color: #a5a5a5;
+        font-size: clamp(1rem, 6vw, 2rem);
+      }
+
+      h3 {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        line-height: 1.1;
+      }
+      .AboutProff {
+        color: rgb(59, 59, 184);
+        font-size: 40px;
+        font-weight: bold;
+      }
+      .about_lower {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        .about_icons {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          p {
+            font-size: clamp(1.2rem, 1.4rem, 1.7rem);
+          }
+          img {
+            width: 40px;
+            height: 40px;
+          }
+        }
+      }
+      .about_me {
+        .about_me_text {
+          font-size: clamp(1.4rem, 1.5rem, 1.6rem);
+        }
+      }
+    }
+    .about_img {
+      img {
+        border-radius: 20px;
+      }
+    }
+  }
+  $gray: #5b6785;
+  $dark: #0f1b3d;
+
+  .container_card {
+    padding: 100px 0;
+    width: 100%;
+    max-height: 550px;
+    h2 {
+      width: 80%;
+      margin: 0 auto 20px;
+      font-size: clamp(22px, 3vw, 30px);
+    }
+    .card_wrapper {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: 99%;
+      height: 100vh;
+      margin: 0 auto;
+
+      .movie_cards {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 20%;
+        height: 30%;
+        padding: 30px 12px;
+        border-radius: 16px;
+        color: $dark;
+        gap: 10px;
+
+        p {
+          order: 1;
+          font-size: 36px;
+          font-weight: 800;
+          line-height: 1.1;
+        }
+
+        h3 {
+          order: 2;
+          margin-top: 6px;
+          font-size: 25px;
+          font-weight: 500;
+        }
+
+        p:last-of-type {
+          order: 3;
+          margin-top: 4px;
+          font-size: 20px;
+          color: $gray;
+        }
+      }
+
+      .movie_cards:nth-child(1) {
+        background: #e6f0ff;
+
+        p:first-of-type {
+          color: #1668ff;
+        }
+      }
+
+      .movie_cards:nth-child(2) {
+        background: #e7f8ec;
+
+        p:first-of-type {
+          color: #22b24c;
+        }
+      }
+
+      .movie_cards:nth-child(3) {
+        background: #f5edff;
+
+        p:first-of-type {
+          color: #8a3ffc;
+        }
+      }
+
+      .movie_cards:nth-child(4) {
+        background: #fff6e0;
+
+        p:first-of-type {
+          color: #f5a800;
+        }
+      }
+    }
+  }
+  .container_personal {
+    width: 80%;
+    margin: 0 auto;
+    padding: 24px clamp(16px, 4vw, 36px);
+    background: #eef3fc;
+    border-radius: 16px;
+    color: #0f1b3d;
+
+    .personal_about {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .personal_info {
+      display: grid;
+      grid-template-columns: minmax(400px, 220px) 1fr;
+      column-gap: 40px;
+      align-items: start;
+      min-height: 44px;
+      height: auto;
+
+      h3,
+      p {
+        margin: 0;
+        font-size: clamp(1.2rem, 2.2vw, 2.1rem);
+        line-height: 1.3;
+      }
+
+      > :first-child {
+        font-weight: 500;
+        color: #5b6785;
+      }
+
+      > :last-child {
+        font-weight: 600;
+      }
+    }
+  }
+  .back_btn {
+    padding: 50px 0;
+    display: flex;
+    margin: auto 10%;
+    a {
+      padding: 20px;
+      background: #5b6785;
+      color: white;
+      border-radius: 10px;
+      transition: all 0.3s ease-in-out;
+      display: flex;
+      text-decoration: none;
+      cursor: pointer;
+      &:hover {
+        background: #0f1b3d;
+        transform: translateY(-1px);
+      }
+    }
+  }
+  .personInfoContainer {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    margin: 0 auto;
+    width: 80%;
+    .rowPeople {
+      margin-bottom: 20px;
+
+      .PersonMenu {
+        .DevInfo {
+          align-items: center;
+          gap: 10px;
+
+          select,
+          input {
+            background: #e3e8f1;
+            border: none;
+            padding: 5px;
+            border-radius: 10px;
+            min-width: 40%;
+            font-size: 1rem;
+          }
+        }
+
+        &.PersonFinal .DevInfo h2 {
+          font-size: 1rem;
+        }
+      }
+    }
+    .personWrapper {
+      display: flex;
+      flex-direction: column;
+      justify-items: center;
+      text-align: center;
+
+      img {
+        width: 100%;
+        border-radius: 16px;
+        object-fit: cover;
+      }
+    }
+    .rowPeople {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      .PersonMenu {
+        width: 40%;
+        height: auto;
+        padding: 10px;
+        background: #d7ddef;
+        border-radius: 10px;
+        .DevStatus {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          img {
+            height: 50px;
+            width: 50px;
+            object-fit: cover;
+          }
+          h2 {
+            font-size: clamp(1.5rem, 1.6rem, 1.8rem);
+          }
+        }
+        .personRow {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+          align-items: center;
+          .MenuInfoInside {
+            display: flex;
+            flex-direction: column;
+            width: 90%;
+            .DevInfo {
+              display: flex;
+              flex-direction: row;
+              justify-content: space-between;
+              width: 100%;
+
+              h4 {
+                background: #e3e8f1;
+                padding: 5px;
+                border-radius: 10px;
+                min-width: 40%;
+                height: 10%;
+              }
+            }
+          }
+          .PersonMenuInfo {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            .MenuInfoInside {
+              width: 90%;
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+              .InfoInsideWrapper,
+              .InfoInsideWrapper2 {
+                width: 100%;
+                padding: 10px;
+                border-radius: 10px;
+                background: rgb(186, 198, 186);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+              }
+              .InfoInsideWrapper2 {
+                background: #22b24c;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    @media (max-width: 800px) {
+      grid-template-columns: 1fr;
+
+      .personAboutMe {
+        grid-template-columns: 1fr;
+
+        .personRow {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1440px) {
+  main {
+    .container_about {
+      flex-direction: column;
+      height: auto;
+      gap: 30px;
+      padding: 40px 0;
+
+      .about_info {
+        width: 90%;
+        height: auto;
+        padding: 0;
+        gap: 25px;
+      }
+
+      .about_img img {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+
+    .container_card {
+      max-height: none;
+      padding: 50px 0;
+
+      h2 {
+        width: 90%;
+      }
+
+      .card_wrapper {
+        height: auto;
+        width: 90%;
+
+        .movie_cards {
+          width: 45%;
+          height: auto;
+        }
+      }
+    }
+
+    .container_personal {
+      width: 90%;
+
+      .personal_info {
+        grid-template-columns: minmax(110px, 220px) 1fr;
+        column-gap: 20px;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    .container_about {
+      font-size: 20px;
+
+      .about_info {
+        .AboutProff {
+          font-size: 24px;
+        }
+
+        .about_lower {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+      }
+    }
+
+    .container_card .card_wrapper .movie_cards {
+      width: 100%;
+    }
+
+    .container_personal .personal_info {
+      grid-template-columns: 1fr;
+      row-gap: 4px;
+    }
+
+    .back_btn {
+      margin: auto 5%;
+    }
+  }
+}

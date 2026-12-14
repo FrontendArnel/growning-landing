@@ -1,0 +1,383 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap");
+main {
+  background: white;
+  padding: 50px 0;
+  font-family: "Roboto";
+}
+main .container_about {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  background: #e3e8f1;
+  border-radius: 20px;
+  width: 80%;
+  margin: 0 auto;
+  font-size: 30px;
+  height: 80vh;
+}
+main .container_about .about_info {
+  display: flex;
+  flex-direction: column;
+  gap: 55px;
+  width: 400px;
+  height: 100%;
+  padding: 6% 0;
+}
+main .container_about .about_info h2,
+main .container_about .about_info h3,
+main .container_about .about_info p {
+  margin: 0;
+}
+main .container_about .about_info h2 {
+  color: #a5a5a5;
+  font-size: clamp(1rem, 6vw, 2rem);
+}
+main .container_about .about_info h3 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.1;
+}
+main .container_about .about_info .AboutProff {
+  color: rgb(59, 59, 184);
+  font-size: 40px;
+  font-weight: bold;
+}
+main .container_about .about_info .about_lower {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+main .container_about .about_info .about_lower .about_icons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+main .container_about .about_info .about_lower .about_icons p {
+  font-size: 1.4rem;
+}
+main .container_about .about_info .about_lower .about_icons img {
+  width: 40px;
+  height: 40px;
+}
+main .container_about .about_info .about_me .about_me_text {
+  font-size: 1.5rem;
+}
+main .container_about .about_img img {
+  border-radius: 20px;
+}
+main .container_card {
+  padding: 100px 0;
+  width: 100%;
+  max-height: 550px;
+}
+main .container_card h2 {
+  width: 80%;
+  margin: 0 auto 20px;
+  font-size: clamp(22px, 3vw, 30px);
+}
+main .container_card .card_wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 99%;
+  height: 100vh;
+  margin: 0 auto;
+}
+main .container_card .card_wrapper .movie_cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 20%;
+  height: 30%;
+  padding: 30px 12px;
+  border-radius: 16px;
+  color: #0f1b3d;
+  gap: 10px;
+}
+main .container_card .card_wrapper .movie_cards p {
+  order: 1;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+main .container_card .card_wrapper .movie_cards h3 {
+  order: 2;
+  margin-top: 6px;
+  font-size: 25px;
+  font-weight: 500;
+}
+main .container_card .card_wrapper .movie_cards p:last-of-type {
+  order: 3;
+  margin-top: 4px;
+  font-size: 20px;
+  color: #5b6785;
+}
+main .container_card .card_wrapper .movie_cards:nth-child(1) {
+  background: #e6f0ff;
+}
+main .container_card .card_wrapper .movie_cards:nth-child(1) p:first-of-type {
+  color: #1668ff;
+}
+main .container_card .card_wrapper .movie_cards:nth-child(2) {
+  background: #e7f8ec;
+}
+main .container_card .card_wrapper .movie_cards:nth-child(2) p:first-of-type {
+  color: #22b24c;
+}
+main .container_card .card_wrapper .movie_cards:nth-child(3) {
+  background: #f5edff;
+}
+main .container_card .card_wrapper .movie_cards:nth-child(3) p:first-of-type {
+  color: #8a3ffc;
+}
+main .container_card .card_wrapper .movie_cards:nth-child(4) {
+  background: #fff6e0;
+}
+main .container_card .card_wrapper .movie_cards:nth-child(4) p:first-of-type {
+  color: #f5a800;
+}
+main .container_personal {
+  width: 80%;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 36px);
+  background: #eef3fc;
+  border-radius: 16px;
+  color: #0f1b3d;
+}
+main .container_personal .personal_about {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+main .container_personal .personal_info {
+  display: grid;
+  grid-template-columns: minmax(400px, 220px) 1fr;
+  column-gap: 40px;
+  align-items: start;
+  min-height: 44px;
+  height: auto;
+}
+main .container_personal .personal_info h3,
+main .container_personal .personal_info p {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.2vw, 2.1rem);
+  line-height: 1.3;
+}
+main .container_personal .personal_info > :first-child {
+  font-weight: 500;
+  color: #5b6785;
+}
+main .container_personal .personal_info > :last-child {
+  font-weight: 600;
+}
+main .back_btn {
+  padding: 50px 0;
+  display: flex;
+  margin: auto 10%;
+}
+main .back_btn a {
+  padding: 20px;
+  background: #5b6785;
+  color: white;
+  border-radius: 10px;
+  transition: all 0.3s ease-in-out;
+  display: flex;
+  text-decoration: none;
+  cursor: pointer;
+}
+main .back_btn a:hover {
+  background: #0f1b3d;
+  transform: translateY(-1px);
+}
+main .personInfoContainer {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  margin: 0 auto;
+  width: 80%;
+}
+main .personInfoContainer .rowPeople {
+  margin-bottom: 20px;
+}
+main .personInfoContainer .rowPeople .PersonMenu .DevInfo {
+  align-items: center;
+  gap: 10px;
+}
+main .personInfoContainer .rowPeople .PersonMenu .DevInfo select,
+main .personInfoContainer .rowPeople .PersonMenu .DevInfo input {
+  background: #e3e8f1;
+  border: none;
+  padding: 5px;
+  border-radius: 10px;
+  min-width: 40%;
+  font-size: 1rem;
+}
+main .personInfoContainer .rowPeople .PersonMenu.PersonFinal .DevInfo h2 {
+  font-size: 1rem;
+}
+main .personInfoContainer .personWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  text-align: center;
+}
+main .personInfoContainer .personWrapper img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+main .personInfoContainer .rowPeople {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+main .personInfoContainer .rowPeople .PersonMenu {
+  width: 40%;
+  height: auto;
+  padding: 10px;
+  background: #d7ddef;
+  border-radius: 10px;
+}
+main .personInfoContainer .rowPeople .PersonMenu .DevStatus {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+main .personInfoContainer .rowPeople .PersonMenu .DevStatus img {
+  height: 50px;
+  width: 50px;
+  object-fit: cover;
+}
+main .personInfoContainer .rowPeople .PersonMenu .DevStatus h2 {
+  font-size: 1.6rem;
+}
+main .personInfoContainer .rowPeople .PersonMenu .personRow {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+main .personInfoContainer .rowPeople .PersonMenu .personRow .MenuInfoInside {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+}
+main .personInfoContainer .rowPeople .PersonMenu .personRow .MenuInfoInside .DevInfo {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}
+main .personInfoContainer .rowPeople .PersonMenu .personRow .MenuInfoInside .DevInfo h4 {
+  background: #e3e8f1;
+  padding: 5px;
+  border-radius: 10px;
+  min-width: 40%;
+  height: 10%;
+}
+main .personInfoContainer .rowPeople .PersonMenu .personRow .PersonMenuInfo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+main .personInfoContainer .rowPeople .PersonMenu .personRow .PersonMenuInfo .MenuInfoInside {
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+main .personInfoContainer .rowPeople .PersonMenu .personRow .PersonMenuInfo .MenuInfoInside .InfoInsideWrapper,
+main .personInfoContainer .rowPeople .PersonMenu .personRow .PersonMenuInfo .MenuInfoInside .InfoInsideWrapper2 {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgb(186, 198, 186);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+main .personInfoContainer .rowPeople .PersonMenu .personRow .PersonMenuInfo .MenuInfoInside .InfoInsideWrapper2 {
+  background: #22b24c;
+}
+@media (max-width: 800px) {
+  main .personInfoContainer {
+    grid-template-columns: 1fr;
+  }
+  main .personInfoContainer .personAboutMe {
+    grid-template-columns: 1fr;
+  }
+  main .personInfoContainer .personAboutMe .personRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1440px) {
+  main .container_about {
+    flex-direction: column;
+    height: auto;
+    gap: 30px;
+    padding: 40px 0;
+  }
+  main .container_about .about_info {
+    width: 90%;
+    height: auto;
+    padding: 0;
+    gap: 25px;
+  }
+  main .container_about .about_img img {
+    width: 100%;
+    max-width: 320px;
+  }
+  main .container_card {
+    max-height: none;
+    padding: 50px 0;
+  }
+  main .container_card h2 {
+    width: 90%;
+  }
+  main .container_card .card_wrapper {
+    height: auto;
+    width: 90%;
+  }
+  main .container_card .card_wrapper .movie_cards {
+    width: 45%;
+    height: auto;
+  }
+  main .container_personal {
+    width: 90%;
+  }
+  main .container_personal .personal_info {
+    grid-template-columns: minmax(110px, 220px) 1fr;
+    column-gap: 20px;
+  }
+}
+@media (max-width: 600px) {
+  main .container_about {
+    font-size: 20px;
+  }
+  main .container_about .about_info .AboutProff {
+    font-size: 24px;
+  }
+  main .container_about .about_info .about_lower {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  main .container_card .card_wrapper .movie_cards {
+    width: 100%;
+  }
+  main .container_personal .personal_info {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+  main .back_btn {
+    margin: auto 5%;
+  }
+}/*# sourceMappingURL=about.css.map */

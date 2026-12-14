@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/myProjects.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <header class="header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html"
+          ><span class="brand-mark">G</span> grow<span class="brand-dot">.</span
+          >dev</a
+        >
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" />
+        <label
+          class="burger"
+          for="nav-toggle"
+          aria-label="Открыть или закрыть меню"
+          ><span></span><span></span><span></span
+        ></label>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="./about.html">Обо мне</a><a href="#services">Услуги</a
+          ><a href="./myProjects.html">Проекты</a
+          ><a href="#contact">Контакты</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          id="theme-toggle"
+          title="Реализуем на лекции №9"
+          aria-label="Переключить тему"
+          aria-pressed="false"
+        >
+          ☾
+        </button>
+        <a class="header-cta" href="#contact">Обсудить проект <span>↗</span></a>
+      </div>
+    </header>
+    <section class="projects">
+      <div class="container">
+        <div class="projects-controls">
+          <input type="text" id="search" placeholder="Поиск проектов..." />
+          <div class="categories">
+            <button type="button" class="category active" data-category="all">
+              Все
+            </button>
+            <button type="button" class="category">Landing</button>
+            <button type="button" class="category">Shop</button>
+            <button type="button" class="category">App</button>
+          </div>
+          <select name="" id="tech">
+            <option value="all">Все технологии</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JS">JavaScript</option>
+            <option value="React">React</option>
+          </select>
+          <!-- <select name="" id="stat-projects">
+            <option value="new">Сначала новые</option>
+          </select> -->
+          <div class="results-count">
+            Найдено: <span id="count">0</span>проектов
+          </div>
+          <select name="" id="sort" class="select">
+            <option value="default">Сортирока по умолчанию</option>
+            <option value="name-asc">По названию A-Z</option>
+            <option value="name-desc">По названию Z-A</option>
+            <option value="rating-desc">По рейтингу</option>
+            <option value="year-asc">По году A-Z</option>
+            <option value="year-desc">По году Z-A</option>
+          </select>
+        </div>
+        <div id="projects-list" class="projects-list"></div>
+
+        <div class="empty-state hidden" id="empty-state">
+          <img src="./assets/aboutMe.jpg" alt="" />
+          <p>Проекты не найдены</p>
+        </div>
+        <button type="button" id="show-more" class="btn-primary hidden">
+          Показать еще
+        </button>
+      </div>
+    </section>
+    <script src="./function/myProjects.js"></script>
+  </body>
+</html>

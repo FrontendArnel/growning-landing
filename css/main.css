@@ -1,0 +1,141 @@
+main {
+  background: #000;
+  width: 100%;
+  height: auto;
+}
+main .container_greet {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  margin: 0 auto;
+  width: 80%;
+  height: 100vh;
+  color: #fff;
+  padding: 100px 0;
+}
+main .container_greet .info_block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 30%;
+}
+main .container_greet .info_block h2 {
+  font-size: 2rem;
+}
+main .container_greet .info_block p {
+  font-size: 2rem;
+}
+main .container_greet .info_block button {
+  background: purple;
+  color: #fff;
+  border: 1px solid purple;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 1.8rem;
+  transition: all 0.3s ease-in-out;
+}
+main .container_greet .info_block button:hover {
+  color: rgb(231, 230, 230);
+}
+main .container_greet .img_block {
+  display: flex;
+  justify-content: center;
+}
+main .container_greet .img_block img {
+  width: 90%;
+  height: 100%;
+  border-radius: 30%;
+}
+main .container_card {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  width: 90%;
+  height: 100vh;
+  margin: 0 auto;
+}
+main .container_card .movie_cards {
+  color: #fff;
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: #151515;
+  border-radius: 10px;
+  width: 350px;
+  font-size: 1.5rem;
+  min-height: 400px;
+}
+main .container_card .movie_cards img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+@media screen and (max-width: 1440px) {
+  main .container_greet {
+    flex-direction: column;
+    height: auto;
+    padding: 100px 0;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+  main .container_greet .info_block {
+    width: 90%;
+  }
+  main .container_greet .info_block .img_block {
+    width: 90%;
+  }
+  main .container_greet .info_block .img_block img {
+    height: 100%;
+    border-radius: 30%;
+  }
+  main .container_card {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 50%;
+    height: auto;
+    padding-bottom: 100px;
+  }
+  main .container_card .movie_cards {
+    color: #fff;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: #151515;
+    border-radius: 10px;
+    width: 350px;
+    font-size: 1.5rem;
+    min-height: 400px;
+  }
+  main .container_card .movie_cards img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+}
+@media screen and (max-width: 868px) {
+  main .container_card {
+    width: 70%;
+    grid-template-columns: repeat(1, 1fr);
+  }
+  main .container_card .movie_cards {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 325px) {
+  .container_card {
+    width: 100%;
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .container_card .movie_cards {
+    width: 100%;
+  }
+}/*# sourceMappingURL=main.css.map */
