@@ -130,26 +130,17 @@ if (savedTheme === "dark") {
   document.body.classList.add("dark");
 }
 
-function updateThemeButton() {
-  const isDark = document.body.classList.contains("dark");
-
-  themeBtn.textContent = isDark ? "☀" : "☾";
-  themeBtn.setAttribute("aria-pressed", String(isDark));
-  themeBtn.setAttribute("aria-label", isDark ? "Светлая тема" : "Темная тема");
+function applyTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-pressed", String(dark));
 }
 
-updateThemeButton();
-
-themeBtn.addEventListener("click", (event) => {
-  console.log("Тип кнопки: ", event.type);
-  console.log("Target кнопки: ", event.target);
-
-  document.body.classList.toggle("dark");
-
-  const isDark = document.body.classList.contains("dark");
-  localStorage.setItem("theme", isDark ? "dark" : "light");
-
-  updateThemeButton();
+applyTheme(localStorage.getItem("theme") === "dark");
+themeBtn.addEventListener("click", () => {
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+  localStorage.setItem("theme", dark ? "dark" : "light");
 });
 
 function createProjectCard(project) {
@@ -192,6 +183,13 @@ function createProjectCard(project) {
   orderBtn.textContent = "Заказать";
   orderBtn.dataset.service = "Landing";
 
+  const heart = document.createElement("button");
+  heart.type = "button";
+  heart.textContent = favorites.includes(project.id) ? "♥" : "♡";
+  heart.setAttribute("aria-pressed", String(favorites.includes(project.id)));
+  heart.setAttribute("aria-label", "Избранное");
+  heart.addEventListener("click", () => toggleFavorite(project.id));
+
   card.appendChild(img);
   card.appendChild(title);
   card.appendChild(desc);
@@ -199,6 +197,7 @@ function createProjectCard(project) {
   card.appendChild(year);
   card.appendChild(techList);
   card.appendChild(orderBtn);
+  card.appendChild(heart);
 
   return card;
 }
@@ -225,6 +224,7 @@ let category = "all";
 let query = "";
 let technology = "all";
 let sortedBy = "default";
+let items = "Нет избранных";
 
 const showMoreBtn = document.getElementById("show-more");
 const projectList = document.querySelector(".projects-list");
@@ -276,8 +276,8 @@ categoryButtons.forEach((btn) => {
 
     category = btn.dataset.category;
     limit = 4;
-    // const filtered = filteredProjects(projects, category);
-    // renderProjects(filtered, limit);
+    saveFilters();
+    syncFiltersUI();
     updateProjects();
   });
 });
@@ -299,15 +299,33 @@ function searchProjects(projects, query = "") {
 
 const searchInput = document.getElementById("project-search");
 const resetBtn = document.getElementById("reset-search");
+
+function debounce(fn, delay = 300) {
+  let timer = null;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      fn(...args);
+    }, delay);
+  };
+}
+const delayedUpdate = debounce(updateProjects, 300);
 searchInput.addEventListener("input", () => {
   query = searchInput.value;
-
   limit = 4;
-  updateProjects();
+
+  if (!query.trim()) {
+    updateProjects();
+    return;
+  }
+
+  delayedUpdate();
 });
 
 resetBtn.addEventListener("click", () => {
   query = searchInput.value = "";
+  limit = 4;
+  updateProjects();
 });
 
 function filteredByTechnology(projects, technology = "all") {
@@ -323,10 +341,8 @@ function filteredByTechnology(projects, technology = "all") {
 const techSelect = document.getElementById("tech");
 techSelect.addEventListener("change", () => {
   technology = techSelect.value;
-  //   const result = filteredByTechnology(projects, tech);
-
-  //   renderProjects(result);
   limit = 4;
+  saveFilters();
   updateProjects();
 });
 
@@ -358,9 +374,8 @@ function sortProjects(projects, sortBy = "default") {
 const sortSelect = document.getElementById("sort");
 sortSelect.addEventListener("change", () => {
   sortedBy = sortSelect.value;
-  //   const sorted = sortProjects(projects, value);
-  //   renderProjects(sorted);
   limit = 4;
+  saveFilters();
   updateProjects();
 });
 
@@ -389,7 +404,7 @@ const message = document.getElementById("message");
 const count = document.getElementById("text-count");
 const nameInput = document.getElementById("name");
 const nameError = document.getElementById("name-error");
-const orderButtons = document.querySelectorAll(".order-btn");
+const orderButton = document.querySelector(".order-btn");
 const emailInput = document.getElementById("email");
 const emailError = document.getElementById("email-error");
 const phoneInput = document.getElementById("phone");
@@ -413,44 +428,75 @@ function clearError(input, errorElement) {
 function showSuccess(message) {
   success.textContent = message;
 }
+function showMessage(message) {
+  statusForm.textContent = message;
+}
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
+function clearValidation() {
   clearError(nameInput, nameError);
   clearError(phoneInput, phoneError);
   clearError(emailInput, emailError);
   clearError(messageArea, messageError);
   clearError(serviceInput, serviceError);
   clearError(checkedInput, checkedError);
+}
+
+const statusForm = document.querySelector("#form-status");
+const spinner = statusForm.querySelector(".spinner");
+const text = document.querySelector("#status-text");
+function setState(type, message = "") {
+  statusForm.classList.remove("loading", "success", "error");
+  statusForm.classList.add(type);
+  statusForm.hidden = false;
+  spinner.hidden = type !== "loading";
+  text.textContent = message;
+  orderButton.disabled = type === "loading";
+}
+
+const sendForm = (data) =>
+  new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const ok = Math.random() > 0.3;
+      ok
+        ? resolve({ id: Date.now(), ...data })
+        : reject(new Error("Не удалось отправить форму"));
+    }, 1500);
+  });
+
+let sending = false;
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (sending) return;
+  const checks = [
+    validateName(),
+    validateEmail(),
+    validatePhone(),
+    validateServices(),
+    validateMessage(),
+    validateCheckedStatus(),
+  ];
   success.textContent = "";
-
-  const nameValid = validateName();
-  const phoneValid = validatePhone();
-  const emailValid = validateEmail();
-  const messageValid = validateMessage();
-  const serviceValid = validateServices();
-  const checkedValid = validateCheckedStatus();
-
-  const isValid =
-    nameValid &&
-    phoneValid &&
-    emailValid &&
-    messageValid &&
-    serviceValid &&
-    checkedValid;
-
-  if (!isValid) {
-    return;
-  }
+  if (!checks.every(Boolean)) return;
   const formData = new FormData(form);
 
   const data = Object.fromEntries(formData.entries());
   data.agreement = formData.has("agreement");
-  console.log(data);
-
-  form.reset();
-  updateTextCounter();
-  showSuccess("Данные успешно проверены");
+  sending = true;
+  orderButton.disabled = true;
+  setState("loading", "Отправляем...");
+  try {
+    const result = await sendForm(data);
+    form.reset();
+    clearValidation();
+    updateTextCounter();
+    localStorage.removeItem("draft");
+    setState("success", `Заявка #${result.id} отправлена`);
+  } catch (err) {
+    setState("error", err?.message);
+  } finally {
+    sending = false;
+    orderButton.disabled = false;
+  }
 });
 
 function updateTextCounter() {
@@ -557,6 +603,114 @@ phoneInput.addEventListener("input", () => {
   phoneError.textContent = digits.length === 0 ? "" : "Введите 9 цифр";
 });
 
+//lab 14
+
+//#1
+const jsonProjects = JSON.stringify(projects);
+const restored = JSON.parse(jsonProjects);
+
+console.log("jsonProjects:", typeof jsonProjects);
+console.log("restored:", typeof restored);
+console.log("restored:", typeof Array.isArray(restored));
+console.log("length:", projects.length, restored.length);
+
+//#2 ls-test/app.js
+
+//#4
+
+const ALLOWED_CATEGORIES = ["all", "ecommerce", "landing", "application"];
+const ALLOWED_TECHNOLOGIES = ["all", "HTML", "CSS", "JS", "React"];
+const ALLOWED_SORT = [
+  "default",
+  "name-asc",
+  "name-desc",
+  "rating-desc",
+  "year-asc",
+  "year-desc",
+];
+function saveFilters() {
+  localStorage.setItem(
+    "filters",
+    JSON.stringify({
+      category,
+      technology,
+      sortedBy,
+    }),
+  );
+}
+
+function restoreFilters() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("filters") ?? "{}");
+    if (ALLOWED_CATEGORIES.includes(saved.category)) category = saved.category;
+    if (ALLOWED_TECHNOLOGIES.includes(saved.technology))
+      technology = saved.technology;
+    if (ALLOWED_SORT.includes(saved.sortedBy)) sortedBy = saved.sortedBy;
+  } catch (err) {
+    console.log("Error in restoreFilters", err);
+  }
+}
+
+function syncFiltersUI() {
+  categoryButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.category === category);
+  });
+  techSelect.value = technology;
+  sortSelect.value = sortedBy;
+}
+
+//5
+message.value = localStorage.getItem("draft") ?? "";
+updateTextCounter();
+message.addEventListener("input", () => {
+  localStorage.setItem("draft", message.value);
+  if (messageError) {
+    return;
+  } else {
+    localStorage.removeItem("draft");
+  }
+});
+
+//6
+const sessionVisits = document.getElementById("session-visits");
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+sessionVisits.textContent = `Визитов: ${visits}`;
+console.log(visits);
+
+//7
+let favorites = JSON.parse(localStorage.getItem("favorites") ?? "[]");
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter((item) => item !== id);
+  } else {
+    favorites.push(id);
+  }
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+  updateProjects();
+}
+
+const favBtn = document.getElementById("favorites-btn");
+const favCount = document.getElementById("favorites-count");
+let onlyFavorites = false;
+function filterFavorites(items) {
+  return onlyFavorites ? items.filter((p) => favorites.includes(p.id)) : items;
+}
+function updateFavCount() {
+  favCount.textContent = String(favorites.length);
+}
+function syncFavoritesUI() {
+  if (!favBtn) return;
+  favBtn.classList.toggle("active", onlyFavorites);
+  favBtn.setAttribute("aria-pressed", String(onlyFavorites));
+}
+favBtn.addEventListener("click", () => {
+  onlyFavorites = !onlyFavorites;
+  limit = 4;
+  syncFavoritesUI();
+  updateProjects();
+});
+
 function updateProjects() {
   let result = [...projects];
 
@@ -564,12 +718,16 @@ function updateProjects() {
   result = searchProjects(result, query);
   result = filteredByTechnology(result, technology);
   result = sortProjects(result, sortedBy);
+  result = filterFavorites(result, items);
 
   filtProjects = result;
 
   renderProjects(result, limit);
   updateCounter(result.length);
   updateEmptyState(result);
+  updateFavCount();
 }
-
+restoreFilters();
+syncFiltersUI();
+syncFavoritesUI();
 updateProjects();

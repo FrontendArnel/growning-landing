@@ -74,6 +74,66 @@ body.dark .greeting-card {
   border: #1b1b1b;
 }
 
+/* Lab 14: состояния формы, спиннер и избранное */
+[hidden] {
+  display: none !important;
+}
+.favorites-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  border-radius: 0.72rem;
+  padding: 1rem 1.4rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  background: #811313;
+  color: white;
+}
+#form-status {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#form-status.loading {
+  background: #eef2ff;
+  color: #6d28d9;
+}
+
+#form-status.success {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+#form-status.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #c7d2fe;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.favorite-btn.is-active {
+  color: #e11d48;
+}
 .faq-answer {
   display: none;
 }

@@ -336,26 +336,18 @@ if (savedTheme === "dark") {
   document.body.classList.add("dark");
 }
 
-function updateThemeButton() {
-  const isDark = document.body.classList.contains("dark");
-
-  themeBtn.textContent = isDark ? "☀" : "☾";
-  themeBtn.setAttribute("aria-pressed", String(isDark));
-  themeBtn.setAttribute("aria-label", isDark ? "Светлая тема" : "Темная тема");
+//lav 14 # 3
+function applyTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-pressed", String(dark));
 }
 
-updateThemeButton();
-
-themeBtn.addEventListener("click", (event) => {
-  console.log("Тип кнопки: ", event.type);
-  console.log("Target кнопки: ", event.target);
-
-  document.body.classList.toggle("dark");
-
-  const isDark = document.body.classList.contains("dark");
-  localStorage.setItem("theme", isDark ? "dark" : "light");
-
-  updateThemeButton();
+applyTheme(localStorage.getItem("theme") === "dark");
+themeBtn.addEventListener("click", () => {
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+  localStorage.setItem("theme", dark ? "dark" : "light");
 });
 
 //FAQ
@@ -408,6 +400,7 @@ const reviews = [
 ];
 
 let currentIndex = 0;
+let timerId = null;
 const currentReview = reviews[currentIndex];
 const reviewText = document.querySelector(".testimonial-text");
 const authorName = document.querySelector(".author-name");
@@ -447,5 +440,19 @@ btnNext.addEventListener("click", () => {
 btnPrev.addEventListener("click", () => {
   prevSlide();
 });
+//lab 14 #9-#10
+const slider = document.getElementById("reviews");
+let intervalId = null;
+function startSlider() {
+  if (intervalId !== null) return;
+  intervalId = setInterval(nextSlide, 5000);
+}
+function stopSlider() {
+  clearInterval(intervalId);
+  intervalId = null;
+}
+slider.addEventListener("mouseenter", stopSlider);
+slider.addEventListener("mouseleave", startSlider);
+startSlider();
 
 renderSlide();
