@@ -1,0 +1,222 @@
+body.dark {
+  background: #000;
+}
+body.dark #blog h2 {
+  color: white;
+}
+body.dark .blog-card,
+body.dark #blog-search,
+body.dark #blog-author,
+body.dark h3,
+body.dark p {
+  background: #111827;
+  color: white;
+}
+body.dark .blog-comment-item,
+body.dark .blog-comment-item p {
+  background: #222d44;
+}
+[hidden] {
+  display: none !important;
+}
+
+.blog {
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+}
+
+#blog {
+  --surface-color: #ffffff;
+  --surface-muted: #f3f4f6;
+  --surface-hover: #f9fafb;
+  --border-color: #d1d5db;
+  --text-color: #111827;
+  --text-muted: #4b5563;
+  --accent-color: #4f46e5;
+  --accent-hover: #4338ca;
+
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 3vw, 1.5rem);
+  overflow-x: clip;
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    line-height: 1.2;
+    color: var(--text-color);
+  }
+}
+
+.blog-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 260px);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+#blog-search,
+#blog-author {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+}
+
+#blog-status {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+
+  &[data-state="error"] {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+}
+
+#blog-retry,
+#blog-more,
+.blog-comments-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent-color);
+    background: var(--surface-hover);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+#blog-retry {
+  margin-bottom: 1rem;
+}
+
+#blog-list {
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: var(--surface-color);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .readMore-btn {
+    background: #4338ca;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #4338ca;
+    color: white;
+  }
+}
+
+.blog-author {
+  margin-top: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.blog-comments {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5e7eb;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.blog-comment-item {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: var(--surface-hover);
+
+  strong {
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+  }
+}
+
+#blog-more {
+  display: block;
+  margin: 1.75rem auto 0;
+  padding: 0.8rem 1.6rem;
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+}

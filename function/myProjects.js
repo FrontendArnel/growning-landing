@@ -1,125 +1,199 @@
-const projects = [
-  {
-    id: 1,
-    title: "Shop",
-    description: "Интернет-магазин с корзиной и оплатой.",
-    category: "ecommerce",
-    technologies: ["HTML", "CSS", "JS"],
-    rating: 4.8,
-    year: 2025,
-    image: "assets/shop.jpg",
-  },
-  {
-    id: 2,
-    title: "Landing",
-    description: "Лендинг для продвижения продукта.",
-    category: "landing",
-    technologies: ["JS", "CSS"],
-    rating: 5.0,
-    year: 2024,
-    image: "assets/landing.jpg",
-  },
-  {
-    id: 3,
-    title: "Portfolio",
-    description: "Персональный сайт-портфолио разработчика.",
-    category: "portfolio",
-    technologies: ["HTML", "CSS", "JS"],
-    rating: 4.9,
-    year: 2025,
-    image: "assets/portfolio.jpg",
-  },
-  {
-    id: 4,
-    title: "Blog",
-    description: "Блог с публикациями и комментариями.",
-    category: "blog",
-    technologies: ["HTML", "CSS", "JS"],
-    rating: 4.7,
-    year: 2024,
-    image: "assets/blog.jpg",
-  },
-  {
-    id: 5,
-    title: "Weather App",
-    description: "Приложение для просмотра погоды.",
-    category: "application",
-    technologies: ["JS", "API", "CSS"],
-    rating: 4.6,
-    year: 2025,
-    image: "assets/weather.jpg",
-  },
-  {
-    id: 6,
-    title: "Task Manager",
-    description: "Менеджер задач для планирования работы.",
-    category: "productivity",
-    technologies: ["HTML", "CSS", "JS"],
-    rating: 4.9,
-    year: 2025,
-    image: "assets/tasks.jpg",
-  },
-  {
-    id: 7,
-    title: "Chat App",
-    description: "Веб-приложение для обмена сообщениями.",
-    category: "communication",
-    technologies: ["JS", "React", "Firebase"],
-    rating: 4.8,
-    year: 2026,
-    image: "assets/chat.jpg",
-  },
-  {
-    id: 8,
-    title: "Music Player",
-    description: "Музыкальный плеер с управлением треками.",
-    category: "media",
-    technologies: ["HTML", "CSS", "JS"],
-    rating: 4.5,
-    year: 2024,
-    image: "assets/music.jpg",
-  },
-  {
-    id: 9,
-    title: "Calculator",
-    description: "Калькулятор для выполнения математических операций.",
-    category: "utility",
-    technologies: ["HTML", "CSS", "JS"],
-    rating: 4.7,
-    year: 2025,
-    image: "assets/calculator.jpg",
-  },
-  {
-    id: 10,
-    title: "Education Platform",
-    description: "Платформа для онлайн-обучения студентов.",
-    category: "education",
-    technologies: ["React", "CSS", "Firebase"],
-    rating: 5.0,
-    year: 2026,
-    image: "assets/education.jpg",
-  },
-  {
-    id: 11,
-    title: "Fitness Tracker",
-    description: "Приложение для отслеживания тренировок.",
-    category: "fitness",
-    technologies: ["JS", "React", "CSS"],
-    rating: 4.8,
-    year: 2025,
-    image: "assets/fitness.jpg",
-  },
-  {
-    id: 12,
-    title: "Travel Guide",
-    description: "Сервис для поиска интересных туристических мест.",
-    category: "travel",
-    technologies: ["HTML", "CSS", "JS", "API"],
-    rating: 4.9,
-    year: 2026,
-    image: "assets/travel.jpg",
-  },
-];
+// const projects = [
+//   {
+//     id: 1,
+//     title: "Shop",
+//     description: "Интернет-магазин с корзиной и оплатой.",
+//     category: "ecommerce",
+//     technologies: ["HTML", "CSS", "JS"],
+//     rating: 4.8,
+//     year: 2025,
+//     image: "assets/shop.jpg",
+//   },
+//   {
+//     id: 2,
+//     title: "Landing",
+//     description: "Лендинг для продвижения продукта.",
+//     category: "landing",
+//     technologies: ["JS", "CSS"],
+//     rating: 5.0,
+//     year: 2024,
+//     image: "assets/landing.jpg",
+//   },
+//   {
+//     id: 3,
+//     title: "Portfolio",
+//     description: "Персональный сайт-портфолио разработчика.",
+//     category: "portfolio",
+//     technologies: ["HTML", "CSS", "JS"],
+//     rating: 4.9,
+//     year: 2025,
+//     image: "assets/portfolio.jpg",
+//   },
+//   {
+//     id: 4,
+//     title: "Blog",
+//     description: "Блог с публикациями и комментариями.",
+//     category: "blog",
+//     technologies: ["HTML", "CSS", "JS"],
+//     rating: 4.7,
+//     year: 2024,
+//     image: "assets/blog.jpg",
+//   },
+//   {
+//     id: 5,
+//     title: "Weather App",
+//     description: "Приложение для просмотра погоды.",
+//     category: "application",
+//     technologies: ["JS", "API", "CSS"],
+//     rating: 4.6,
+//     year: 2025,
+//     image: "assets/weather.jpg",
+//   },
+//   {
+//     id: 6,
+//     title: "Task Manager",
+//     description: "Менеджер задач для планирования работы.",
+//     category: "productivity",
+//     technologies: ["HTML", "CSS", "JS"],
+//     rating: 4.9,
+//     year: 2025,
+//     image: "assets/tasks.jpg",
+//   },
+//   {
+//     id: 7,
+//     title: "Chat App",
+//     description: "Веб-приложение для обмена сообщениями.",
+//     category: "communication",
+//     technologies: ["JS", "React", "Firebase"],
+//     rating: 4.8,
+//     year: 2026,
+//     image: "assets/chat.jpg",
+//   },
+//   {
+//     id: 8,
+//     title: "Music Player",
+//     description: "Музыкальный плеер с управлением треками.",
+//     category: "media",
+//     technologies: ["HTML", "CSS", "JS"],
+//     rating: 4.5,
+//     year: 2024,
+//     image: "assets/music.jpg",
+//   },
+//   {
+//     id: 9,
+//     title: "Calculator",
+//     description: "Калькулятор для выполнения математических операций.",
+//     category: "utility",
+//     technologies: ["HTML", "CSS", "JS"],
+//     rating: 4.7,
+//     year: 2025,
+//     image: "assets/calculator.jpg",
+//   },
+//   {
+//     id: 10,
+//     title: "Education Platform",
+//     description: "Платформа для онлайн-обучения студентов.",
+//     category: "education",
+//     technologies: ["React", "CSS", "Firebase"],
+//     rating: 5.0,
+//     year: 2026,
+//     image: "assets/education.jpg",
+//   },
+//   {
+//     id: 11,
+//     title: "Fitness Tracker",
+//     description: "Приложение для отслеживания тренировок.",
+//     category: "fitness",
+//     technologies: ["JS", "React", "CSS"],
+//     rating: 4.8,
+//     year: 2025,
+//     image: "assets/fitness.jpg",
+//   },
+//   {
+//     id: 12,
+//     title: "Travel Guide",
+//     description: "Сервис для поиска интересных туристических мест.",
+//     category: "travel",
+//     technologies: ["HTML", "CSS", "JS", "API"],
+//     rating: 4.9,
+//     year: 2026,
+//     image: "assets/travel.jpg",
+//   },
+// ];
+
+const retry = document.querySelector("#retry");
+const statusEl = document.querySelector("#content-status");
+let loading = false;
+
+let projects = [];
+
+function showState(state, message = "") {
+  if (!statusEl || projectList) return;
+
+  if (state === "loading") {
+    statusEl.hidden = false;
+    statusEl.textContent = "Загрузка...";
+    projectList.hidden = true;
+    if (retry) retry.hidden = true;
+    return;
+  }
+
+  if (state === "error") {
+    statusEl.hidden = false;
+    statusEl.textContent = message || "Ошибка загрузки";
+    projectList.hidden = true;
+    if (retry) retry.hidden = false;
+    return;
+  }
+
+  if (state === "empty") {
+    statusEl.hidden = false;
+    statusEl.textContent = "Нет проектов";
+    projectList.hidden = true;
+    projectList.replaceChildren();
+    if (retry) retry.hidden = true;
+    return;
+  }
+
+  statusEl.hidden = true;
+  statusEl.textContent = "";
+  listEl.hidden = false;
+  if (retry) retry.hidden = true;
+}
+
+async function loadProjects() {
+  if (loading) return;
+  loading = true;
+  if (retry) retry.disabled = true;
+
+  try {
+    const res = await fetch("./data/projects.json");
+    if (!res.ok) {
+      throw new Error("HTTP: " + res.status);
+    }
+    const data = await res.json();
+    projects = Array.isArray(data) ? data : [];
+
+    if (projects.length === 0) {
+      showState("empty");
+      return;
+    }
+
+    updateProjects();
+    showState("success");
+  } catch (err) {
+    console.log(err.message);
+    showState("error", "Ошибка" + err.message);
+    retry.hidden = false;
+  } finally {
+    loading = false;
+    if (retry) retry.disabled = false;
+  }
+}
+retry.addEventListener("click", () => {
+  loadProjects();
+});
+loadProjects();
 
 const themeBtn = document.querySelector(".theme-toggle");
 console.log(themeBtn);

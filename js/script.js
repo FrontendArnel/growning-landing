@@ -1,3 +1,5 @@
+import { loadJSON } from "../js/api.js";
+
 const developer = {
   name: "Arnel",
   position: "Middle developer",
@@ -16,7 +18,50 @@ const developer = {
     phone: "+996709817530",
     telegram: "@student_demo",
   },
+  services: [],
 };
+
+let projects = [];
+let services = [];
+let reviews = [];
+
+function setProjects(nextProjects) {
+  projects = Array.isArray(nextProjects) ? nextProjects : [];
+}
+
+function setServices(nextServices) {
+  const normalized = Array.isArray(nextServices)
+    ? nextServices
+    : (nextServices?.services ?? []);
+
+  services = normalized;
+  developer.services = services;
+  renderServices(developer.services);
+}
+
+function setReviews(nextReviews) {
+  reviews = Array.isArray(nextReviews) ? nextReviews : [];
+  currentIndex = 0;
+  stopSlider();
+  renderSlide();
+
+  if (reviews.length > 1) {
+    startSlider();
+  }
+}
+async function loadContent() {
+  const [loadedProjects, loadedServices, loadedReviews] = await Promise.all([
+    loadJSON("projects.json"),
+    loadJSON("services.json"),
+    loadJSON("reviews.json"),
+  ]);
+  setProjects(loadedProjects);
+  setServices(loadedServices);
+  setReviews(loadedReviews);
+
+  developer.services = services;
+  return { projects, services, reviews };
+}
 
 console.log(developer);
 console.log(developer.name, developer.profess, developer.status);
@@ -93,31 +138,14 @@ for (const skill of developer.skills) {
   console.log("for...of:", skill);
 }
 
-developer.services = [
-  {
-    icon: "◈",
-    title: "Лендинги",
-    description: "Современные одностраничные сайты с понятной структурой.",
-  },
-  {
-    icon: "▦",
-    title: "Адаптивная вёрстка",
-    description: "Аккуратные интерфейсы для телефона, планшета и компьютера.",
-  },
-  {
-    icon: "⌘",
-    title: "Интерактивность",
-    description: "Кнопки, формы и динамические элементы — скоро на JavaScript.",
-  },
-];
-console.log(developer.services[0].title, developer.services.length);
+// console.log(developer.services[0].title, developer.services.length);
 
-developer.services.push({
-  icon: "⚙",
-  title: "Веб-приложения",
-  description: "Разработка интерактивных веб-приложений.",
-});
-console.log(developer.services.length);
+// developer.services.push({
+//   icon: "⚙",
+//   title: "Веб-приложения",
+//   description: "Разработка интерактивных веб-приложений.",
+// });
+// console.log(developer.services.length);
 
 let devName = document.querySelector("#developer-name");
 let devPosition = document.querySelector("#developer-position");
@@ -146,46 +174,6 @@ if (developer.isAvailable === true) {
 
 let skillsCount = document.querySelector("#skills-count");
 skillsCount.textContent = developer.skills.length;
-
-// let skillsList = document.querySelector("#skills-list");
-// for (let i = 0; i < developer.skills.length; i++) {
-//   const span = document.createElement("span");
-//   span.textContent = developer.skills[i];
-//   span.classList.add("skill");
-//   skillsList.appendChild(span);
-// }
-
-// let servicesList = document.querySelector("#services-list");
-// for (let i = 0; i < developer.services.length; i++) {
-//   const card = document.createElement("article");
-//   card.classList.add("service-card");
-
-//   const icon = document.createElement("span");
-//   icon.classList.add("service-icon");
-//   icon.textContent = developer.services[i].icon;
-
-//   const number = document.createElement("span");
-//   number.classList.add("card-number");
-//   number.textContent = String(i + 1).padStart(2, "0");
-
-//   const title = document.createElement("h3");
-//   title.textContent = developer.services[i].title;
-
-//   const description = document.createElement("p");
-//   description.textContent = developer.services[i].description;
-
-//   const arrow = document.createElement("span");
-//   arrow.classList.add("card-arrow");
-//   arrow.textContent = "↗";
-
-//   card.appendChild(icon);
-//   card.appendChild(number);
-//   card.appendChild(title);
-//   card.appendChild(description);
-//   card.appendChild(arrow);
-
-//   servicesList.appendChild(card);
-// }
 
 //lab 10
 
@@ -321,10 +309,6 @@ function renderServices(services) {
 
 renderServices(developer.services);
 
-developer.services[1].description = "Aktilek";
-
-renderServices(developer.services);
-
 //lab 11
 //Theme change
 const themeBtn = document.querySelector(".theme-toggle");
@@ -380,25 +364,6 @@ for (const element of faqQuestions) {
   });
 }
 
-//Slider
-const reviews = [
-  {
-    text: "Отличный курс для обучения веб-разработке. Все понятно и по шагам!",
-    author: "Азамат И.",
-    rating: 5,
-  },
-  {
-    text: "Нравится практический подход. Сразу применяю знания на проекте Growning Landing",
-    author: "Айгерим Т.",
-    rating: 5,
-  },
-  {
-    text: "Удобные уроки и реальные примеры. Рекомендую всем начинающим!",
-    author: "Эмир Д.",
-    rating: 4,
-  },
-];
-
 let currentIndex = 0;
 let timerId = null;
 const currentReview = reviews[currentIndex];
@@ -410,6 +375,16 @@ const btnNext = document.querySelector("#next-review");
 const btnPrev = document.querySelector("#prev-review");
 
 function renderSlide() {
+  if (!reviewText || !authorName || !ratingEl || !counterEl) return;
+
+  if (reviews.length === 0) {
+    reviewText.textContent = "Отзывов пока нет.";
+    authorName.textContent = "";
+    ratingEl.textContent = "";
+    counterEl.textContent = "00 / 00";
+    return;
+  }
+
   const review = reviews[currentIndex];
 
   reviewText.textContent = review.text;
@@ -456,3 +431,13 @@ slider.addEventListener("mouseleave", startSlider);
 startSlider();
 
 renderSlide();
+
+async function init() {
+  try {
+    const data = await loadContent();
+    console.log("Загружено:", data);
+  } catch (err) {
+    console.log("Ошибка загрузки:", err.message);
+  }
+}
+init();
