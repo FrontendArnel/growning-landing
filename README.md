@@ -33,7 +33,7 @@ ES-модули и `fetch` требуют HTTP-сервера (открытие 
 
 ### Блог и тёмная тема
 
-![Блог grow.dev](./assets/blogImg.jpg)
+![Блог grow.dev](./assets/blogImg.png)
 
 ### Каталог проектов и форма заявки
 
@@ -42,4 +42,4 @@ ES-модули и `fetch` требуют HTTP-сервера (открытие 
 ## Публичная ссылка
 
 - Репозиторий: `https://github.com/FrontendArnel/growning-landing.git`
-- Демо (GitHub Pages): ``
+- Демо (GitHub Pages): `https://frontendarnel.github.io/growning-landing/`
