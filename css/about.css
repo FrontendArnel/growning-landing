@@ -1,4 +1,32 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap");
+body.dark main {
+  background: #000;
+  color: #f3f4f6;
+}
+body.dark main .container_about,
+body.dark main .container_personal {
+  background: #180d2a;
+  color: #f3f4f6;
+}
+body.dark main .container_card .card_wrapper .movie_cards,
+body.dark main .container_card .card_wrapper .movie_cards:nth-child(1),
+body.dark main .container_card .card_wrapper .movie_cards:nth-child(2),
+body.dark main .container_card .card_wrapper .movie_cards:nth-child(3),
+body.dark main .container_card .card_wrapper .movie_cards:nth-child(4) {
+  background: #180d2a;
+  color: #f3f4f6;
+}
+body.dark main .personInfoContainer .rowPeople .PersonMenu {
+  background: #0f1b3d;
+  color: #f3f4f6;
+}
+body.dark main .PersonMenu h4 {
+  color: #000;
+}
+body.dark main .InfoInsideWrapper {
+  color: #000;
+}
+
 main {
   background: white;
   padding: 50px 0;
@@ -198,18 +226,22 @@ main .back_btn a:hover {
 main .personInfoContainer {
   display: grid;
   grid-template-columns: 1fr 3fr;
-  margin: 0 auto;
   width: 80%;
+  margin: 0 auto;
+  gap: 20px;
 }
-main .personInfoContainer .rowPeople {
-  margin-bottom: 20px;
+main .personInfoContainer .personAboutMe {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-main .personInfoContainer .rowPeople .PersonMenu .DevInfo {
+main .personInfoContainer .personAboutMe .rowPeople .PersonMenu .DevInfo {
   align-items: center;
   gap: 10px;
 }
-main .personInfoContainer .rowPeople .PersonMenu .DevInfo select,
-main .personInfoContainer .rowPeople .PersonMenu .DevInfo input {
+main .personInfoContainer .personAboutMe .rowPeople .PersonMenu .DevInfo select,
+main .personInfoContainer .personAboutMe .rowPeople .PersonMenu .DevInfo input {
   background: #e3e8f1;
   border: none;
   padding: 5px;
@@ -217,7 +249,7 @@ main .personInfoContainer .rowPeople .PersonMenu .DevInfo input {
   min-width: 40%;
   font-size: 1rem;
 }
-main .personInfoContainer .rowPeople .PersonMenu.PersonFinal .DevInfo h2 {
+main .personInfoContainer .personAboutMe .rowPeople .PersonMenu.PersonFinal .DevInfo h2 {
   font-size: 1rem;
 }
 main .personInfoContainer .personWrapper {
@@ -225,6 +257,7 @@ main .personInfoContainer .personWrapper {
   flex-direction: column;
   justify-items: center;
   text-align: center;
+  padding-top: 20px;
 }
 main .personInfoContainer .personWrapper img {
   width: 100%;
@@ -234,10 +267,12 @@ main .personInfoContainer .personWrapper img {
 main .personInfoContainer .rowPeople {
   display: flex;
   flex-direction: row;
+  width: 100%;
   gap: 20px;
+  padding-top: 20px;
 }
 main .personInfoContainer .rowPeople .PersonMenu {
-  width: 40%;
+  width: 50%;
   height: auto;
   padding: 10px;
   background: #d7ddef;
@@ -360,6 +395,24 @@ main .personInfoContainer .rowPeople .PersonMenu .personRow .PersonMenuInfo .Men
   }
 }
 @media (max-width: 600px) {
+  main .personInfoContainer {
+    display: flex;
+    flex-direction: column;
+  }
+  main .personInfoContainer .personAboutMe {
+    display: flex;
+    flex-direction: column;
+  }
+  main .personInfoContainer .personAboutMe .rowPeople {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  main .personInfoContainer .personAboutMe .rowPeople .PersonMenu {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+  }
   main .container_about {
     font-size: 20px;
   }

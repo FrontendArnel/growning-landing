@@ -1,4 +1,40 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap");
+
+body.dark {
+  main {
+    background: #000;
+    color: #f3f4f6;
+
+    .container_about,
+    .container_personal {
+      background: #180d2a;
+      color: #f3f4f6;
+    }
+
+    .container_card .card_wrapper {
+      .movie_cards,
+      .movie_cards:nth-child(1),
+      .movie_cards:nth-child(2),
+      .movie_cards:nth-child(3),
+      .movie_cards:nth-child(4) {
+        background: #180d2a;
+        color: #f3f4f6;
+      }
+    }
+
+    .personInfoContainer .rowPeople .PersonMenu {
+      background: #0f1b3d;
+      color: #f3f4f6;
+    }
+    .PersonMenu h4 {
+      color: #000;
+    }
+    .InfoInsideWrapper {
+      color: #000;
+    }
+  }
+}
+
 main {
   background: white;
   padding: 50px 0;
@@ -224,38 +260,44 @@ main {
   .personInfoContainer {
     display: grid;
     grid-template-columns: 1fr 3fr;
-    margin: 0 auto;
     width: 80%;
-    .rowPeople {
-      margin-bottom: 20px;
+    margin: 0 auto;
+    gap: 20px;
+    .personAboutMe {
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      .rowPeople {
+        .PersonMenu {
+          .DevInfo {
+            align-items: center;
+            gap: 10px;
 
-      .PersonMenu {
-        .DevInfo {
-          align-items: center;
-          gap: 10px;
+            select,
+            input {
+              background: #e3e8f1;
+              border: none;
+              padding: 5px;
+              border-radius: 10px;
+              min-width: 40%;
+              font-size: 1rem;
+            }
+          }
 
-          select,
-          input {
-            background: #e3e8f1;
-            border: none;
-            padding: 5px;
-            border-radius: 10px;
-            min-width: 40%;
+          &.PersonFinal .DevInfo h2 {
             font-size: 1rem;
           }
         }
-
-        &.PersonFinal .DevInfo h2 {
-          font-size: 1rem;
-        }
       }
     }
+
     .personWrapper {
       display: flex;
       flex-direction: column;
       justify-items: center;
       text-align: center;
-
+      padding-top: 20px;
       img {
         width: 100%;
         border-radius: 16px;
@@ -265,9 +307,12 @@ main {
     .rowPeople {
       display: flex;
       flex-direction: row;
+      width: 100%;
       gap: 20px;
+      padding-top: 20px;
+
       .PersonMenu {
-        width: 40%;
+        width: 50%;
         height: auto;
         padding: 10px;
         background: #d7ddef;
@@ -407,9 +452,27 @@ main {
 
 @media (max-width: 600px) {
   main {
+    .personInfoContainer {
+      display: flex;
+      flex-direction: column;
+      .personAboutMe {
+        display: flex;
+        flex-direction: column;
+        .rowPeople {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          .PersonMenu {
+            display: flex;
+            width: 100%;
+
+            flex-direction: column;
+          }
+        }
+      }
+    }
     .container_about {
       font-size: 20px;
-
       .about_info {
         .AboutProff {
           font-size: 24px;

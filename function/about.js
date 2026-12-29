@@ -104,15 +104,6 @@ console.log("Конкатенация:", sentencePlus);
 const sentenceTemplate = `Я ${AboutName}, мне ${AboutAge} лет, изучаю веб-разработку.`;
 console.log("Шаблонная строка:", sentenceTemplate);
 
-document.querySelector("#AboutLength").textContent =
-  "Длина имени: " + nameLength;
-
-document.querySelector("#AboutProjectName").textContent =
-  "Название проекта: " + projectUpper;
-
-document.querySelector("#AboutChangedProff").textContent =
-  "Профессия: " + professionLower;
-
 console.log("typeof имени:", typeof AboutName);
 console.log("typeof возраста:", typeof AboutAge);
 console.log("typeof статуса:", typeof AboutIsStudent);
@@ -120,3 +111,20 @@ console.log("'23' + 17:", "23" + 17);
 console.log("Number('5') + 2:", Number("5") + 2);
 console.log("Number('Привет'):", Number("Привет"));
 console.log("Проверка результата:", Number.isNaN(Number("Привет")));
+
+const themeBtn = document.querySelector(".theme-toggle");
+const savedTheme = localStorage.getItem("theme");
+
+function applyTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+}
+
+applyTheme(localStorage.getItem("theme") === "dark");
+
+themeBtn.addEventListener("click", () => {
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+  localStorage.setItem("theme", dark ? "dark" : "light");
+});
